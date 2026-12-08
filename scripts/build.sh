@@ -4,7 +4,6 @@
 #
 # Usage:
 #   ./scripts/build.sh                       # builds out/spoki_whatsapp-<version>.zip from __manifest__.py
-#   ./scripts/build.sh spoki_whatsapp_light  # same for the no-code Light module
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
