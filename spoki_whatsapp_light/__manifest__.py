@@ -22,6 +22,7 @@ with Apps > Import Module, then paste your webhook URL from Spoki in Spoki > Set
         "views/res_partner_views.xml",
         "views/menus.xml",
     ],
+    "images": ["static/description/light_hero.jpg"],
     "application": False,
     "installable": True,
     "auto_install": False,
