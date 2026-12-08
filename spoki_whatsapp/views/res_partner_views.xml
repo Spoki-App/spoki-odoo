@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="view_partner_form_spoki_whatsapp" model="ir.ui.view">
-        <field name="name">res.partner.form.spoki.whatsapp</field>
+    <record id="view_partner_form_spoki_light" model="ir.ui.view">
+        <field name="name">res.partner.form.spoki.light</field>
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[@name='button_box']" position="after">
-                <widget name="spoki_chat_button"/>
+            <xpath expr="//notebook/page[@autofocus]" position="attributes">
+                <attribute name="autofocus"/>
+            </xpath>
+            <xpath expr="//notebook/page[1]" position="before">
+                <page name="spoki_whatsapp" string="WhatsApp" autofocus="autofocus">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#ffffff;border:1px solid #dee2e6;border-bottom:1px solid #eef0f2;border-radius:12px 12px 0 0;">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iNTEyIiBmaWxsPSIjMjVEMzY2Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTEyIDUxMikgc2NhbGUoMC42MikgdHJhbnNsYXRlKC01MTIgLTUxMikiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik03MTMuNSA1OTkuOWMtMTAuOS01LjYtNjUuMi0zMi4yLTc1LjMtMzUuOC0xMC4xLTMuOC0xNy41LTUuNi0yNC44IDUuNi03LjQgMTEuMS0yOC40IDM1LjgtMzUgNDMuMy02LjQgNy40LTEyLjkgOC4zLTIzLjggMi44LTY0LjgtMzIuNC0xMDcuMy01Ny44LTE1MC0xMzEuMS0xMS4zLTE5LjUgMTEuMy0xOC4xIDMyLjQtNjAuMiAzLjYtNy40IDEuOC0xMy43LTEtMTkuMy0yLjgtNS42LTI0LjgtNTkuOC0zNC04MS45LTguOS0yMS41LTE4LjEtMTguNS0yNC44LTE4LjktNi40LS40LTEzLjctLjQtMjEuMS0uNC03LjQgMC0xOS4zIDIuOC0yOS40IDEzLjctMTAuMSAxMS4xLTM4LjYgMzcuOC0zOC42IDkyczM5LjUgMTA2LjcgNDQuOSAxMTQuMWM1LjYgNy40IDc3LjcgMTE4LjYgMTg4LjQgMTY2LjUgNzAgMzAuMiA5Ny40IDMyLjggMTMyLjQgMjcuNiAyMS4zLTMuMiA2NS4yLTI2LjYgNzQuMy01Mi41IDkuMS0yNS44IDkuMS00Ny45IDYuNC01Mi41LTIuNy00LjktMTAuMS03LjctMjEtMTN6TTkyNS4yIDMzOC40Yy0yMi42LTUzLjctNTUtMTAxLjktOTYuMy0xNDMuM2E0NDQuMzUgNDQ0LjM1IDAgMDAtMTQzLjMtOTYuM0M2MzAuNiA3NS43IDU3Mi4yIDY0IDUxMiA2NGgtMmMtNjAuNi4zLTExOS4zIDEyLjMtMTc0LjUgMzUuOWE0NDUuMzUgNDQ1LjM1IDAgMDAtMTQyIDk2LjVjLTQwLjkgNDEuMy03MyA4OS4zLTk1LjIgMTQyLjgtMjMgNTUuNC0zNC42IDExNC4zLTM0LjMgMTc0LjlBNDQ5LjQgNDQ5LjQgMCAwMDExMiA3MTR2MTUyYTQ2IDQ2IDAgMDA0NiA0NmgxNTIuMUE0NDkuNCA0NDkuNCAwIDAwNTEwIDk2MGgyLjFjNTkuOSAwIDExOC0xMS42IDE3Mi43LTM0LjNhNDQ0LjQ4IDQ0NC40OCAwIDAwMTQyLjgtOTUuMmM0MS4zLTQwLjkgNzMuOC04OC43IDk2LjUtMTQyIDIzLjYtNTUuMiAzNS42LTExMy45IDM1LjktMTc0LjUuMy02MC45LTExLjUtMTIwLTM0LjgtMTc1LjZ6bS0xNTEuMSA0MzhDNzA0IDg0NS44IDYxMSA4ODQgNTEyIDg4NGgtMS43Yy02MC4zLS4zLTEyMC4yLTE1LjMtMTczLjEtNDMuNWwtOC40LTQuNUgxODhWNjk1LjJsLTQuNS04LjRDMTU1LjMgNjMzLjkgMTQwLjMgNTc0IDE0MCA1MTMuN2MtLjQtOTkuNyAzNy43LTE5My4zIDEwNy42LTI2My44IDY5LjgtNzAuNSAxNjMuMS0xMDkuNSAyNjIuOC0xMDkuOWgxLjdjNTAgMCA5OC41IDkuNyAxNDQuMiAyOC45IDQ0LjYgMTguNyA4NC42IDQ1LjYgMTE5IDgwIDM0LjMgMzQuMyA2MS4zIDc0LjQgODAgMTE5IDE5LjQgNDYuMiAyOS4xIDk1LjIgMjguOSAxNDUuOC0uNiA5OS42LTM5LjcgMTkyLjktMTEwLjEgMjYyLjd6Ii8+PC9nPjwvc3ZnPg==" alt="" style="width:36px;height:36px;"/>
+                            <div>
+                                <div style="font-weight:600;font-size:15px;line-height:20px;color:#111b21;">WhatsApp</div>
+                                <div style="font-size:12px;line-height:16px;color:#667781;">Powered by Spoki</div>
+                            </div>
+                        </div>
+                        <button name="%(action_spoki_open_chat)d" type="action" class="btn btn-success rounded-pill px-4 fw-bold">
+                            <span>Start chat</span>
+                        </button>
+                    </div>
+                    <iframe src="https://embed.spoki.com/integrations/odoo/panel" title="Spoki" allow="microphone; clipboard-write" style="display:block;width:100%;height:600px;background:#ffffff;border:1px solid #dee2e6;border-top:0;border-radius:0 0 12px 12px;"/>
+                </page>
             </xpath>
         </field>
     </record>
