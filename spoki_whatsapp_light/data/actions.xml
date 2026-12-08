@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_spoki_mark_request" model="ir.actions.server">
+        <field name="name">Spoki: mark chat request</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">object_write</field>
+        <field name="update_field_id" ref="field_partner_spoki_chat_request"/>
+        <field name="update_path">x_spoki_chat_request</field>
+        <field name="update_boolean_value">true</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="action_spoki_open_chat" model="ir.actions.server">
+        <field name="name">Open WhatsApp chat</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">multi</field>
+    </record>
+    <record id="action_spoki_open_app" model="ir.actions.act_url">
+        <field name="name">Open Spoki</field>
+        <field name="url">https://app.spoki.com</field>
+        <field name="target">new</field>
+    </record>
+    <data noupdate="1">
+        <record id="action_spoki_send_webhook" model="ir.actions.server">
+            <field name="name">Spoki: send contact</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="state">webhook</field>
+            <field name="webhook_url">https://api.spoki.com/odoo/v1/light/PASTE-YOUR-WEBHOOK-URL-FROM-SPOKI/</field>
+            <field name="webhook_field_ids" eval="[(6, 0, [ref('base.field_res_partner__name'), ref('base.field_res_partner__phone'), ref('base.field_res_partner__email'), ref('field_partner_spoki_requested_by')])]"/>
+            <field name="sequence">2</field>
+        </record>
+    </data>
+    <record id="action_spoki_open_chat" model="ir.actions.server">
+        <field name="child_ids" eval="[(6, 0, [ref('action_spoki_mark_request'), ref('action_spoki_send_webhook')])]"/>
+    </record>
+    <record id="action_spoki_setup" model="ir.actions.act_window">
+        <field name="name">Spoki Setup</field>
+        <field name="res_model">ir.actions.server</field>
+        <field name="res_id" ref="action_spoki_send_webhook"/>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>
