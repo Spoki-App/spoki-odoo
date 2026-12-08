@@ -1,6 +1,6 @@
 {
     "name": "Spoki - WhatsApp Chat & Voice",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "summary": "Chat with your contacts on WhatsApp from Odoo, with no custom code.",
     "description": """
 Spoki for Odoo
@@ -17,6 +17,7 @@ with Apps > Import Module, then paste your webhook URL from Spoki in Spoki > Set
     "license": "LGPL-3",
     "depends": ["base", "contacts"],
     "data": [
+        "data/cleanup.xml",
         "data/fields.xml",
         "data/actions.xml",
         "views/res_partner_views.xml",
