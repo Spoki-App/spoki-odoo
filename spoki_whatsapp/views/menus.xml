@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_spoki_root" name="Spoki" web_icon="spoki_whatsapp_light,static/description/icon.png" groups="base.group_user" sequence="90"/>
+    <menuitem id="menu_spoki_root" name="Spoki" web_icon="spoki_whatsapp,static/description/icon.png" groups="base.group_user" sequence="90"/>
     <menuitem id="menu_spoki_setup" name="Setup" parent="menu_spoki_root" action="action_spoki_setup" groups="base.group_system" sequence="20"/>
     <menuitem id="menu_spoki_open_app" name="Open Spoki" parent="menu_spoki_root" action="action_spoki_open_app" groups="base.group_user" sequence="10"/>
 </odoo>
