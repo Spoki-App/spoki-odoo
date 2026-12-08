@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
@@ -20,11 +20,11 @@ function splitName(fullName) {
 
 export class SpokiChatButton extends Component {
     static template = "spoki_whatsapp.SpokiChatButton";
-    static props = { ...standardWidgetProps };
+    props = useProps({ ...standardWidgetProps });
 
     setup() {
         this.notification = useService("notification");
-        this.state = useState({
+        this.state = proxy({
             chatLink: null,
             width: DEFAULT_WIDTH,
             height: DEFAULT_HEIGHT,

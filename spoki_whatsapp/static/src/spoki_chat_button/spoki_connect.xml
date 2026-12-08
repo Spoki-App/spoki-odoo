@@ -7,7 +7,7 @@
             </t>
             <t t-elif="this.state.connected">
                 <div class="text-success mb-2">
-                    <i class="fa fa-check-circle me-1" role="img" aria-label="Connected"/>
+                    <i class="oi me-1" data-icon="check_circle" role="img" aria-label="Connected"/>
                     <span>Connected to Spoki</span>
                 </div>
                 <button type="button" class="btn btn-secondary me-2" t-on-click="this.connect" t-att-disabled="this.state.connecting">

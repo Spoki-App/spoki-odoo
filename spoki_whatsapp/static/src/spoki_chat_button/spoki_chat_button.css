@@ -17,3 +17,9 @@
     border-color: #8fe0ac;
     color: #fff;
 }
+
+.spoki-chat-button__logo {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+}

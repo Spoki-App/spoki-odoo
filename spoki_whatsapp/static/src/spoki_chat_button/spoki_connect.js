@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUnmount, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
@@ -26,11 +26,11 @@ function randomState() {
 
 export class SpokiConnect extends Component {
     static template = "spoki_whatsapp.SpokiConnect";
-    static props = { ...standardWidgetProps };
+    props = useProps({ ...standardWidgetProps });
 
     setup() {
         this.notification = useService("notification");
-        this.state = useState({ loading: true, connected: false, connecting: false });
+        this.state = proxy({ loading: true, connected: false, connecting: false });
         this.config = {};
         this.pending = null;
         this.onMessage = this.onMessage.bind(this);
