@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <delete model="ir.ui.view" id="view_partner_form_spoki_whatsapp"/>
+    <delete model="ir.ui.view" id="res_config_settings_view_form_spoki_whatsapp"/>
+    <delete model="ir.actions.server" id="action_spoki_get_config"/>
+    <delete model="ir.actions.server" id="action_spoki_save_connection"/>
+    <delete model="ir.asset" search="[('path', 'like', '/spoki_whatsapp/static/src/')]"/>
+    <delete model="ir.attachment" search="[('url', 'like', '/spoki_whatsapp/static/src/')]"/>
+</odoo>
